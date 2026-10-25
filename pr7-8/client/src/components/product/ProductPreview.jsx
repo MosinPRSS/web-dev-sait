@@ -1,14 +1,27 @@
 import '../../styles/product/ProductPreview.css';
 
-export default function ProductPreview({ image }) {
+export default function ProductPreview({ image, images = [], name = 'Товар' }) {
+    const previews = images.length > 0 ? images.map((img) => img.url) : [image].filter(Boolean);
+    const main = previews[0];
+
+    if (!main) {
+        return (
+            <div className="image-preview-section">
+                <div className="big-image-section">
+                    <p>Фото отсутствует</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="image-preview-section">
             <div className="little-image-section">
-                {Array.from({ length: 4 }, (_, index) => (
+                {previews.map((url, index) => (
                     <div className="little-image" key={index}>
                         <img
-                            src={image}
-                            alt="Превью товара"
+                            src={url}
+                            alt={`Превью: ${name}`}
                             className="little-image-preview"
                         />
                     </div>
@@ -16,7 +29,7 @@ export default function ProductPreview({ image }) {
             </div>
 
             <div className="big-image-section">
-                <img src={image} alt="Товар" className="big-image-preview" />
+                <img src={main} alt={name} className="big-image-preview" />
             </div>
         </div>
     );

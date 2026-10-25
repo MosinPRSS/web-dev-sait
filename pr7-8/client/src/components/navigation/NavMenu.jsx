@@ -1,22 +1,19 @@
 import { Link } from 'react-router';
-
-const categories = [
-    'Стройматериалы',
-    'Отделочные материалы',
-    'Окна и Двери',
-    'Инструменты',
-    'Сантехника',
-];
+import { getCategories } from '../../api/catalog';
+import useFetch from '../../api/useFetch';
 
 export default function NavMenu() {
+    const { data: categories } = useFetch(getCategories, []);
+    const list = categories || [];
+
     return (
         <nav className="nav-menu">
-            {categories.map((name) => (
-                <Link key={name} to={`/category/${name}`} className="nav-link">
-                    {name === 'Окна и Двери' ? 'Окна и двери' : name}
+            {list.length === 0 && <span className="nav-link">Загрузка категорий…</span>}
+            {list.length > 0 && list.map((category) => (
+                <Link key={category.slug} to={`/category/${category.slug}`} className="nav-link">
+                    {category.name}
                 </Link>
             ))}
-            <a href="#" className="nav-link">Еще</a>
         </nav>
     );
 }

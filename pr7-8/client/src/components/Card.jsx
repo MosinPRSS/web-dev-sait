@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
+import { formatPrice } from '../api/catalog';
 import '../styles/Card.css';
 
-export default function Card({ title, price, image, to }) {
+export default function Card({ title, price, unit, image, to }) {
     return (
         <div className="card">
                 <div className="card-inner">
@@ -16,7 +17,7 @@ export default function Card({ title, price, image, to }) {
                     </div>
 
                     <div className="price-section">
-                        <span className="price-text">{price}</span>
+                        <span className="price-text">{formatPrice(price, unit)}</span>
                     </div>
 
                     <div className="cart-section">

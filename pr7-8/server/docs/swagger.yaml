@@ -1,0 +1,1364 @@
+basePath: /
+definitions:
+  fiber.Map:
+    additionalProperties: {}
+    type: object
+  gorm.DeletedAt:
+    properties:
+      time:
+        type: string
+      valid:
+        description: Valid is true if Time is not NULL
+        type: boolean
+    type: object
+  models.Attr:
+    properties:
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      name:
+        type: string
+      product:
+        $ref: '#/definitions/models.Product'
+      product_id:
+        type: integer
+      updatedAt:
+        type: string
+      value:
+        type: string
+    type: object
+  models.Cart:
+    properties:
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      items:
+        description: Позиции корзины с количеством
+        items:
+          $ref: '#/definitions/models.CartItem'
+        type: array
+      products:
+        description: Связь многие-ко-многим с товарами (через промежуточную таблицу
+          cart_items)
+        items:
+          $ref: '#/definitions/models.Product'
+        type: array
+      updatedAt:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        description: Связь с пользователем (One-to-One)
+        type: integer
+    type: object
+  models.CartItem:
+    properties:
+      cart:
+        $ref: '#/definitions/models.Cart'
+      cart_id:
+        type: integer
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      product:
+        $ref: '#/definitions/models.Product'
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  models.Category:
+    properties:
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      products:
+        items:
+          $ref: '#/definitions/models.Product'
+        type: array
+      slug:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.Favorite:
+    properties:
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      product:
+        $ref: '#/definitions/models.Product'
+      product_id:
+        type: integer
+      updatedAt:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  models.Product:
+    properties:
+      attrs:
+        description: 'Связь с характеристиками (One-to-Many: у товара много Attr)'
+        items:
+          $ref: '#/definitions/models.Attr'
+        type: array
+      brand:
+        type: string
+      category:
+        $ref: '#/definitions/models.Category'
+      category_id:
+        description: 'Связь с категорией (Many-to-One: Product принадлежит Category)'
+        type: integer
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      delivery_info:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      images:
+        description: 'Связь с изображениями (One-to-Many: у товара много ProductImage)'
+        items:
+          $ref: '#/definitions/models.ProductImage'
+        type: array
+      in_stock:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: number
+      slug:
+        type: string
+      stock:
+        type: integer
+      unit:
+        description: 'единица измерения: шт., ед., м2, уп.'
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.ProductImage:
+    properties:
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      filename:
+        type: string
+      filepath:
+        type: string
+      height:
+        type: integer
+      id:
+        type: integer
+      is_primary:
+        type: boolean
+      product:
+        $ref: '#/definitions/models.Product'
+      product_id:
+        type: integer
+      updatedAt:
+        type: string
+      width:
+        type: integer
+    type: object
+  models.User:
+    properties:
+      avatar:
+        $ref: '#/definitions/models.UserImage'
+      cart:
+        allOf:
+        - $ref: '#/definitions/models.Cart'
+        description: Связи
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      role:
+        description: buyer, seller, admin
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.UserImage:
+    properties:
+      createdAt:
+        type: string
+      deletedAt:
+        $ref: '#/definitions/gorm.DeletedAt'
+      filename:
+        type: string
+      filepath:
+        type: string
+      height:
+        type: integer
+      id:
+        type: integer
+      updatedAt:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+      width:
+        type: integer
+    type: object
+  product.attrInput:
+    properties:
+      name:
+        example: Мощность
+        type: string
+      value:
+        example: 2100 Вт
+        type: string
+    type: object
+  product.createCategoryInput:
+    properties:
+      description:
+        example: Краски, лаки и грунтовки
+        type: string
+      name:
+        example: Краски и лаки
+        type: string
+      slug:
+        example: kraski-i-laki
+        type: string
+    type: object
+  product.createProductInput:
+    properties:
+      attrs:
+        items:
+          $ref: '#/definitions/product.attrInput'
+        type: array
+      brand:
+        example: Stavr
+        type: string
+      category_id:
+        example: 3
+        type: integer
+      description:
+        example: Сетевая дисковая пила
+        type: string
+      name:
+        example: Пила циркулярная Stavr ПДЭ-195/1200
+        type: string
+      price:
+        example: 4599.5
+        type: number
+      slug:
+        example: pila-stavr-pde-195-1200
+        type: string
+      stock:
+        example: 10
+        type: integer
+      unit:
+        example: шт.
+        type: string
+    type: object
+  product.updateCategoryInput:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  product.updateProductInput:
+    properties:
+      attrs:
+        items:
+          $ref: '#/definitions/product.attrInput'
+        type: array
+      brand:
+        type: string
+      category_id:
+        type: integer
+      description:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      slug:
+        type: string
+      stock:
+        type: integer
+      unit:
+        type: string
+    type: object
+  user.ErrorResponse:
+    properties:
+      error:
+        example: incorrect email or password
+        type: string
+    type: object
+  user.authResponse:
+    properties:
+      token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+    type: object
+  user.cartItemInput:
+    properties:
+      product_id:
+        example: 9
+        type: integer
+      quantity:
+        example: 2
+        type: integer
+    type: object
+  user.favoriteInput:
+    properties:
+      product_id:
+        example: 9
+        type: integer
+    type: object
+  user.loginInput:
+    properties:
+      email:
+        example: admin@material-express.ru
+        type: string
+      password:
+        example: admin123
+        type: string
+    type: object
+  user.registerInput:
+    properties:
+      email:
+        example: ivan@example.ru
+        type: string
+      name:
+        example: Иван Иванов
+        type: string
+      password:
+        example: secret123
+        type: string
+    type: object
+  user.updateProfileInput:
+    properties:
+      name:
+        example: Иван Иванов
+        type: string
+    type: object
+info:
+  contact: {}
+  description: |-
+    REST API интернет-магазина строительных материалов и
+    инструментов «Материал Экспресс».
+    Регистрация и вход — публичные эндпоинты; профиль и корзина
+    защищены JWT (заголовок Authorization: Bearer <token>).
+    Ошибки возвращаются в едином формате {"error": "<сообщение>"}.
+  title: Material Express API
+  version: "1.0"
+paths:
+  /api/categories:
+    get:
+      description: Lists all product categories.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of categories
+          schema:
+            items:
+              $ref: '#/definitions/models.Category'
+            type: array
+        "500":
+          description: Server error
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      summary: List of categories
+      tags:
+      - catalog
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Создаёт категорию товаров. Доступно только роли admin.
+        Slug генерируется из name, если не указан.
+      parameters:
+      - description: Данные категории
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/product.createCategoryInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Категория создана
+          schema:
+            $ref: '#/definitions/models.Category'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужна роль admin)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "409":
+          description: Имя или slug уже заняты
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать категорию
+      tags:
+      - categories
+  /api/categories/{id}:
+    delete:
+      description: |-
+        Удаляет категорию (soft-delete). Категорию с товарами удалить нельзя.
+        Доступно только роли admin.
+      parameters:
+      - description: ID категории
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Категория удалена
+          schema:
+            $ref: '#/definitions/fiber.Map'
+        "400":
+          description: Неверный ID
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужна роль admin)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Категория не найдена
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "409":
+          description: В категории есть товары
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить категорию
+      tags:
+      - categories
+    put:
+      consumes:
+      - application/json
+      description: Частичное обновление категории. Доступно только роли admin.
+      parameters:
+      - description: ID категории
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/product.updateCategoryInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Обновлённая категория
+          schema:
+            $ref: '#/definitions/models.Category'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужна роль admin)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Категория не найдена
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "409":
+          description: Slug уже занят
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Обновить категорию
+      tags:
+      - categories
+  /api/products:
+    get:
+      description: |-
+        Products of the catalog with images and characteristics.
+        Filters: category=<category slug>, q=<search by name/brand>, limit=<up to 100>, default 50.
+      parameters:
+      - description: Product category slug (e.g. instrumenty)
+        in: query
+        name: category
+        type: string
+      - description: Search by name/brand
+        in: query
+        name: q
+        type: string
+      - description: Number of elements (1-100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of products
+          schema:
+            items:
+              $ref: '#/definitions/models.Product'
+            type: array
+        "404":
+          description: Category not found
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Server error
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      summary: List of products
+      tags:
+      - catalog
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Создаёт товар с характеристиками. Доступно ролям admin и seller.
+        Автоматический бортовой slug генерируется из name, если slug не указан.
+      parameters:
+      - description: Данные товара
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/product.createProductInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Товар создан
+          schema:
+            $ref: '#/definitions/models.Product'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужны admin или seller)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Категория не найдена
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "409":
+          description: Slug уже занят
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать товар
+      tags:
+      - products
+  /api/products/{id}:
+    delete:
+      description: |-
+        Удаляет товар (soft-delete), корзины пользователей остаются.
+        Доступно ролям admin и seller.
+      parameters:
+      - description: ID товара
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Товар удалён
+          schema:
+            $ref: '#/definitions/fiber.Map'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужны admin или seller)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Товар не найден
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить товар
+      tags:
+      - products
+    get:
+      description: 'Product by ID or slug: images, characteristics, category.'
+      parameters:
+      - description: Product ID or slug
+        example: pila-stavr-pde-195-1200
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Product
+          schema:
+            $ref: '#/definitions/models.Product'
+        "404":
+          description: Product not found
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Server error
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      summary: Product detail
+      tags:
+      - catalog
+    put:
+      consumes:
+      - application/json
+      description: |-
+        Частичное обновление товара: отсутствующие поля не меняются.
+        При обновлении attrs старые характеристики заменяются новыми.
+        Доступно ролям admin и seller.
+      parameters:
+      - description: ID товара
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/product.updateProductInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Обновлённый товар
+          schema:
+            $ref: '#/definitions/models.Product'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужны admin или seller)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Товар не найден
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Обновить товар
+      tags:
+      - products
+  /api/products/{id}/images:
+    post:
+      consumes:
+      - multipart/form-data
+      description: |-
+        Принимает multipart/form-data с полем "file", сохраняет файл на сервер
+        (MEDIA_DIR/products) и добавляет в галерею товара.
+        Первое фото автоматически становится главным (is_primary).
+        Разрешены форматы: png, jpeg, gif; размер до 5 МБ.
+      parameters:
+      - description: ID товара
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Фото товара (png, jpeg, gif)
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Фото добавлено
+          schema:
+            $ref: '#/definitions/models.ProductImage'
+        "400":
+          description: Файл отсутствует, слишком большой или не изображение
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужны admin или seller)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Товар не найден
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Загрузить фото товара
+      tags:
+      - products
+  /api/products/{id}/images/{imageId}:
+    delete:
+      description: |-
+        Удаляет запись фото из галереи и файл с сервера.
+        Файл удаляется только если он не используется другими товарами.
+      parameters:
+      - description: ID товара
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID записи фото
+        in: path
+        name: imageId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Фото удалено
+          schema:
+            $ref: '#/definitions/fiber.Map'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "403":
+          description: Недостаточно прав (нужны admin или seller)
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Фото не найдено
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить фото товара
+      tags:
+      - products
+  /api/user/login:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Проверяет email и пароль, возвращает JWT и данные пользователя.
+        Ответы на "нет такого email" и "неверный пароль" идентичны (401).
+      parameters:
+      - description: Данные для входа
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.loginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: JWT выдан
+          schema:
+            $ref: '#/definitions/user.authResponse'
+        "400":
+          description: Не переданы email или пароль
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: Неверный email или пароль
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      summary: Вход (аутентификация)
+      tags:
+      - auth
+  /api/user/me:
+    delete:
+      description: |-
+        Помечает аккаунт как удалённый (soft-delete).
+        После этого вход по паролю и доступ к данным недоступны;
+        выданные JWT остаются подписанными, но данные пользователя недоступны.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Аккаунт удалён
+          schema:
+            $ref: '#/definitions/fiber.Map'
+        "401":
+          description: JWT отсутствует, невалиден, истёк или пользователь недоступен
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удаление аккаунта
+      tags:
+      - user
+    get:
+      description: Возвращает данные авторизованного пользователя (по JWT) с корзиной
+        и аватаром.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Профиль пользователя
+          schema:
+            $ref: '#/definitions/models.User'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Профиль текущего пользователя
+      tags:
+      - user
+    put:
+      consumes:
+      - application/json
+      description: Обновляет имя текущего пользователя (email менять нельзя, сам JWT
+        остаётся валидным).
+      parameters:
+      - description: Новое имя
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.updateProfileInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Обновлённый профиль
+          schema:
+            $ref: '#/definitions/models.User'
+        "400":
+          description: Ошибка валидации имени
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Обновление профиля
+      tags:
+      - user
+  /api/user/me/avatar:
+    delete:
+      description: Deletes the avatar record (soft-delete in the database) and file
+        from the server.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Avatar deleted
+          schema:
+            $ref: '#/definitions/fiber.Map'
+        "401":
+          description: JWT is missing, invalid, or expired
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Server error
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete avatar
+      tags:
+      - avatar
+    post:
+      consumes:
+      - multipart/form-data
+      description: |-
+        Accepts multipart/form-data with a "file" field, saves it to the server
+        (MEDIA_DIR/avatars) and sets it as the user's avatar. A new upload replaces the old one.
+        Allowed formats: png, jpeg, gif; size up to 5 MB.
+      parameters:
+      - description: Avatar image (png, jpeg, gif)
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Avatar uploaded
+          schema:
+            $ref: '#/definitions/models.UserImage'
+        "400":
+          description: File is missing, too large, or not an image
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT is missing, invalid, or expired
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Server error
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload avatar
+      tags:
+      - avatar
+  /api/user/me/cart:
+    delete:
+      description: Удаляет все позиции из корзины пользователя.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Пустая корзина
+          schema:
+            $ref: '#/definitions/models.Cart'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Очистить корзину
+      tags:
+      - cart
+    get:
+      description: Возвращает корзину с позициями, товарами и их изображениями.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Корзина с позициями
+          schema:
+            $ref: '#/definitions/models.Cart'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Корзина не найдена
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Корзина текущего пользователя
+      tags:
+      - cart
+  /api/user/me/cart/items:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Добавляет товар с количеством. Правило магазина: одинаковые товары
+        в корзине суммируются (пила + пила = 2 пилы в одной позиции).
+        Учитывается остаток на складе; products без availability отклоняются.
+      parameters:
+      - description: Товар и количество
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.cartItemInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Обновлённая корзина
+          schema:
+            $ref: '#/definitions/models.Cart'
+        "400":
+          description: Неверные данные или не хватает остатка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Товар не найден
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Добавить товар в корзину
+      tags:
+      - cart
+  /api/user/me/cart/items/{itemId}:
+    delete:
+      description: Удаляет позицию корзины текущего пользователя.
+      parameters:
+      - description: ID позиции корзины
+        in: path
+        name: itemId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Обновлённая корзина
+          schema:
+            $ref: '#/definitions/models.Cart'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Позиция не найдена
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить позицию корзины
+      tags:
+      - cart
+    put:
+      consumes:
+      - application/json
+      description: |-
+        Устанавливает новое количество позиции корзины.
+        Позиция должна принадлежать корзине текущего пользователя.
+      parameters:
+      - description: ID позиции корзины
+        in: path
+        name: itemId
+        required: true
+        type: integer
+      - description: Новое количество
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.cartItemInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Обновлённая корзина
+          schema:
+            $ref: '#/definitions/models.Cart'
+        "400":
+          description: Неверные данные или не хватает остатка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Позиция не найдена
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить количество позиции
+      tags:
+      - cart
+  /api/user/me/favorites:
+    get:
+      description: Список избранных товаров текущего пользователя.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список избранного
+          schema:
+            items:
+              $ref: '#/definitions/models.Favorite'
+            type: array
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Избранные товары
+      tags:
+      - favorites
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Добавляет товар текущего пользователя в избранное.
+        Повторное добавление не создаёт дубликат (идемпотентно).
+      parameters:
+      - description: ID товара
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.favoriteInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Товар уже в избранном
+          schema:
+            $ref: '#/definitions/models.Favorite'
+        "201":
+          description: Товар добавлен в избранное
+          schema:
+            $ref: '#/definitions/models.Favorite'
+        "400":
+          description: Неверные данные
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Товар не найден
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Добавить товар в избранное
+      tags:
+      - favorites
+  /api/user/me/favorites/{productId}:
+    delete:
+      description: Убирает товар из избранного текущего пользователя.
+      parameters:
+      - description: ID товара
+        in: path
+        name: productId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Товар удалён из избранного
+          schema:
+            $ref: '#/definitions/fiber.Map'
+        "401":
+          description: JWT отсутствует, невалиден или истёк
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "404":
+          description: Товар не найден в избранном
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить товар из избранного
+      tags:
+      - favorites
+  /api/user/register:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Создаёт пользователя с ролью buyer и личной корзиной, возвращает JWT и данные пользователя.
+        Требования: имя 2-100 символов, валидный email, пароль 6-72 символа.
+      parameters:
+      - description: Данные для регистрации
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/user.registerInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Пользователь создан
+          schema:
+            $ref: '#/definitions/user.authResponse'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "409":
+          description: Email уже занят
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+        "500":
+          description: Серверная ошибка
+          schema:
+            $ref: '#/definitions/user.ErrorResponse'
+      summary: Регистрация пользователя
+      tags:
+      - auth
+  /health:
+    get:
+      description: Возвращает статус сервера. Используется healthcheck'ами.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Сервис работает
+          schema:
+            $ref: '#/definitions/fiber.Map'
+      summary: Проверка живости сервиса
+      tags:
+      - service
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: Введите значения вида "Bearer <JWT>" из /api/user/register или /api/user/login
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
