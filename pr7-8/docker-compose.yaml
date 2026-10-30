@@ -33,12 +33,13 @@ services:
     ports:
       - '8000:8000'
     volumes:
+      # фотоконтент (аватары, фото товаров): /media/* отдаётся сервером из этой папки
       - media-data:/app/media
 
   client:
     build:
       context: ./client
-      # пусто -> относительные URL, nginx проксирует /api и /media на сервер
+      # пусто -> относительные URL (/api, /media), их проксирует vite preview
       args:
         VITE_API_BASE_URL: ''
     container_name: material_express_client
@@ -46,6 +47,9 @@ services:
       - server
     ports:
       - '5173:80'
+    environment:
+      # адрес backend для proxy /api и /media (vite.config.js)
+      BACKEND_URL: http://server:8000
 
 volumes:
   postgres-data:

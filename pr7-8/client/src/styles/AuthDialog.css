@@ -1,0 +1,160 @@
+/* Стили диалогового окна авторизации и регистрации */
+
+.auth-dialog {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: auto;
+    max-width: 460px;
+    width: 90vw;
+    outline: none;
+}
+
+.auth-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+.auth-dialog-card {
+    position: relative;
+    background: #dbe5e7;
+    border-radius: 14px;
+    padding: 36px 36px 28px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(21, 89, 100, 0.15);
+}
+
+.auth-dialog-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #155964;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.65;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.auth-dialog-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.auth-dialog-title {
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #175968;
+    margin-bottom: 24px;
+}
+
+.auth-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-dialog-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-dialog-input {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 18px;
+    color: #175968;
+    background: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.auth-dialog-input::placeholder {
+    color: #175968;
+    opacity: 0.75;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.auth-dialog-input:focus {
+    border-color: #155964;
+    box-shadow: 0 0 0 2px rgba(21, 89, 100, 0.2);
+}
+
+.auth-dialog-error {
+    background: #ffebe8;
+    border: 1px solid #f29c95;
+    color: #ba281a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+}
+
+.auth-dialog-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: -4px;
+    margin-bottom: 8px;
+}
+
+.auth-dialog-link {
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 14px;
+    color: #175968;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 2px 0;
+    width: fit-content;
+}
+
+.auth-dialog-link:hover {
+    color: #0e3d46;
+}
+
+.auth-dialog-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.auth-dialog-submit {
+    background: #175968;
+    color: #ffffff;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 38px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.auth-dialog-submit:hover {
+    background: #155964ad;
+}
+
+.auth-dialog-submit:active {
+    transform: translateY(1px);
+}
+
+.auth-dialog-submit:disabled {
+    background: #9ab4b9;
+    cursor: not-allowed;
+    transform: none;
+}

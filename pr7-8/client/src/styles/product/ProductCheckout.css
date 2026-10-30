@@ -58,30 +58,6 @@
 .checkout-section .checkout-cart-button:hover {
     background: #155964ad;
 }
-
-.checkout-section .checkout-cart-button:disabled {
-    background: #cccccc;
-    cursor: not-allowed;
-}
-
-.stock-text-section .stock-text {
-    color: #175968;
-    font-size: 14px;
-}
-
-.total-price-text {
-    display: block;
-    margin-top: 4px;
-    color: #7a7a7a;
-    font-size: 14px;
-}
-
-.quantity-value {
-    min-width: 32px;
-    text-align: center;
-    cursor: default;
-}
-
     
 
 .cart-button-section {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import '../../styles/FilterSection.css';
 
 const FilterSection = ({ totalCount }) => {
@@ -19,7 +19,7 @@ const FilterSection = ({ totalCount }) => {
       <div className="filter-container">
         <div className="filter-grid">
           <div className="checkbox-group">
-            {Object.keys(filters).map((key, index) => (
+            {Object.keys(filters).map((key) => (
               <label key={key} className="filter-item">
                 <input
                   type="checkbox"

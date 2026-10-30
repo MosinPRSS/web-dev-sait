@@ -53,8 +53,8 @@ body {
 
     width: 100%;
 
-    /* равные колонки: сколько влезает, минимальная ширина карточки 190px */
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    /* равные колонки: сколько влезает; min() не даёт горизонтальный скролл на узких экранах */
+    grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
 
     gap: 10px;
 }

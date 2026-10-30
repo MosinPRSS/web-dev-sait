@@ -1,4 +1,3 @@
-import React from 'react';
 
 export function Loading() {
     return <p className="loading">Загрузка…</p>;

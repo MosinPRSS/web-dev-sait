@@ -1,7 +1,31 @@
+import { Link } from 'react-router';
+import { useAuth } from '../../context/AuthContext';
+import { useCart } from '../../context/CartContext';
+
 export default function NavIcons() {
+    const { isAuthenticated, user, openAuth, logout } = useAuth();
+    const { totalCount } = useCart();
+
+    const handleAuthClick = () => {
+        if (!isAuthenticated) {
+            openAuth('login');
+        } else {
+            const confirmLogout = window.confirm(`Вы вошли как ${user?.name || user?.email}.\nВыйти из аккаунта?`);
+            if (confirmLogout) {
+                logout();
+            }
+        }
+    };
+
     return (
         <div className="icons-section">
-            <button className="icon-btn" aria-label="Инструменты" type="button">
+            <button
+                className={`icon-btn ${isAuthenticated ? 'active' : ''}`}
+                aria-label={isAuthenticated ? `Аккаунт: ${user?.name || user?.email}` : 'Войти в аккаунт'}
+                title={isAuthenticated ? `Вы вошли как ${user?.name || user?.email} (нажмите для выхода)` : 'Вход / Регистрация'}
+                type="button"
+                onClick={handleAuthClick}
+            >
                 <svg
                     width="19"
                     height="19"
@@ -14,7 +38,13 @@ export default function NavIcons() {
                 </svg>
             </button>
 
-            <button className="icon-btn" aria-label="Избранное" type="button">
+            <button
+                className="icon-btn"
+                aria-label="Избранное"
+                title="Избранное"
+                type="button"
+                onClick={() => alert('Раздел избранного в разработке')}
+            >
                 <svg
                     width="19"
                     height="19"
@@ -27,7 +57,12 @@ export default function NavIcons() {
                 </svg>
             </button>
 
-            <button className="icon-btn" aria-label="Корзина" type="button">
+            <Link
+                to="/cart"
+                className="icon-btn"
+                aria-label="Корзина"
+                title="Ваша корзина"
+            >
                 <svg
                     width="19"
                     height="19"
@@ -40,7 +75,10 @@ export default function NavIcons() {
                     <circle cx="20" cy="21" r="1" />
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                 </svg>
-            </button>
+                {totalCount > 0 && (
+                    <span className="icon-badge">{totalCount}</span>
+                )}
+            </Link>
         </div>
     );
 }

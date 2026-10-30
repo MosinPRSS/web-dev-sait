@@ -28,18 +28,27 @@
     align-content: space-between;
 }
 
-.image-section {
-    display: grid;
-    place-items: center;
+/* белая «витрина» под фото — как на странице товара */
+.card-image-link {
+    display: block;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 10px;
+}
 
-    /* единая высота картинки на всех карточках */
-    height: 160px;
-    width: 100%;
+.image-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .image {
+    display: block;
+
+    /* жёсткий потолок в px: картинка физически не может вылезти на заголовок */
     max-width: 100%;
-    max-height: 100%;
+    max-height: 150px;
+
     object-fit: contain;
 }
 
@@ -108,4 +117,14 @@
 
     background: none;
     border: none;
+}
+
+.image-placeholder {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #9db0b3;
+    font-size: 14px;
+}
+
+.title-section {
+    margin-top: 2px;
 }

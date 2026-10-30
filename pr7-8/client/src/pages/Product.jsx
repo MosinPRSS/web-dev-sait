@@ -6,7 +6,7 @@ import ProductSpecs from '../components/product/ProductSpecs';
 import { Loading, ErrorBox } from '../components/Loading';
 import { getProduct } from '../api/catalog';
 import useFetch from '../api/useFetch';
-import '../styles/ProductDescription.css';
+import '../styles/product/ProductDescription.css';
 
 export default function Product() {
     const { slug } = useParams();

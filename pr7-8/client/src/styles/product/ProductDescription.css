@@ -1,0 +1,14 @@
+.product-description {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #24292e;
+
+    text-align: justify;
+
+    width: fit-content;
+    max-width: min(100% - 4em, 840px);
+
+    margin-inline: auto;
+    padding: 8px 0 24px;
+}

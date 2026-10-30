@@ -1,12 +1,31 @@
 import { useState } from 'react';
 import '../../styles/product/ProductCheckout.css';
 import { formatPrice } from '../../api/catalog';
+import { useCart } from '../../context/CartContext';
 
 export default function ProductCheckout({ product }) {
+    const { addItem } = useCart();
     const [quantity, setQuantity] = useState(1);
+    const [added, setAdded] = useState(false);
+    const [loading, setLoading] = useState(false);
 
-    // кнопка «В корзину» требует JWT - пока неактивна (корзина подключается отдельно)
     const disabled = !product || !product.inStock;
+
+    const handleAddToCart = async () => {
+        if (!product || disabled || loading) return;
+        setLoading(true);
+        try {
+            const ok = await addItem(product.id, quantity);
+            if (ok) {
+                setAdded(true);
+                setTimeout(() => setAdded(false), 2000);
+            }
+        } catch (err) {
+            alert(err.message || 'Не удалось добавить товар в корзину');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div className="checkout-section">
@@ -28,6 +47,7 @@ export default function ProductCheckout({ product }) {
                             type="button"
                             className="filter-button"
                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                            disabled={disabled}
                         >
                             −
                         </button>
@@ -36,6 +56,7 @@ export default function ProductCheckout({ product }) {
                             type="button"
                             className="filter-button"
                             onClick={() => setQuantity((q) => (product?.stock ? Math.min(product.stock, q + 1) : q + 1))}
+                            disabled={disabled}
                         >
                             +
                         </button>
@@ -51,9 +72,13 @@ export default function ProductCheckout({ product }) {
                     )}
                 </div>
 
-                <div className="cart-button-section">
-                    <button className="checkout-cart-button" type="button" disabled={disabled} title={disabled ? 'Для покупок нужен аккаунт' : undefined}>
-                        В корзину
+                <div className="cart-button-section" onClick={handleAddToCart} style={{ cursor: disabled ? 'not-allowed' : 'pointer' }}>
+                    <button
+                        className="checkout-cart-button"
+                        type="button"
+                        disabled={disabled || loading}
+                    >
+                        {loading ? 'Добавляем...' : added ? 'Добавлено в корзину ✓' : 'В корзину'}
                     </button>
                 </div>
 

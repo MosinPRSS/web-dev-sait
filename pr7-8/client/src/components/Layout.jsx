@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import NavigationBar from './Nav';
 import Footer from './Footer';
+import AuthDialog from './auth/AuthDialog';
 import '../styles/App.css';
 import '../styles/Loading.css';
 
@@ -16,6 +17,7 @@ export default function Layout() {
             <footer className="footer">
                 <Footer />
             </footer>
+            <AuthDialog />
         </>
     );
 }
