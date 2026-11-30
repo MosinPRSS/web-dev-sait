@@ -42,7 +42,9 @@ export default function Card({ id, title, price, unit, image, deliveryInfo, to }
                 </Link>
 
                 <div className="title-section">
-                    <span className="title-text">{title}</span>
+                    <Link to={to} className="title-link">
+                        <span className="title-text">{title}</span>
+                    </Link>
                 </div>
 
                 <div className="price-section">

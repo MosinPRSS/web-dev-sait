@@ -161,7 +161,7 @@ func TestCartStockAndErrors(t *testing.T) {
 
 func TestCartClearAndOwnership(t *testing.T) {
 	// свежий пользователь: его корзина гарантированно пуста
-	// (карзины админа/продавца могли быть затронуты другими тестами)
+	// (корзины админа/продавца могли быть затронуты другими тестами)
 	ownerToken := registerFreshUser(t, "owner-cart@example.ru")
 	app := fiberApp()
 	admin := loginToken(t, "admin@material-express.ru", "admin123")

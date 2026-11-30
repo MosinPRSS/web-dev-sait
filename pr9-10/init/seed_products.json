@@ -1,0 +1,380 @@
+[
+  {
+    "category_slug": "stroymaterialy",
+    "category_name": "Стройматериалы",
+    "name": "Цемент ЦЕМ II 42,5Н М500, 50 кг",
+    "slug": "cement-m500-50kg",
+    "sku": "MAT-CEM-500",
+    "price": "349",
+    "stock": 120,
+    "unit": "уп.",
+    "brand": "Цементный двор",
+    "image": "pila.png",
+    "description": "Портландцемент со шлаком для фундаментов и кладочных растворов. Быстрый набор прочности, морозостойкость.",
+    "attributes": [
+      {
+        "name": "Марка",
+        "value": "М500"
+      },
+      {
+        "name": "Вес",
+        "value": "50 кг"
+      },
+      {
+        "name": "Морозостойкость",
+        "value": "F200"
+      }
+    ]
+  },
+  {
+    "category_slug": "stroymaterialy",
+    "category_name": "Стройматериалы",
+    "name": "Кирпич керамический одинарный М150",
+    "slug": "kirpich-keramicheskiy-m150",
+    "sku": "MAT-BRK-150",
+    "price": "18.50",
+    "stock": 12000,
+    "unit": "шт.",
+    "brand": "Стройкерамика",
+    "image": "pila.png",
+    "description": "Керамический рядовой кирпич для кладки стен и цоколей. Гладкая поверхность, коричнево-красный цвет.",
+    "attributes": [
+      {
+        "name": "Прочность",
+        "value": "М150"
+      },
+      {
+        "name": "Морозостойкость",
+        "value": "F50"
+      },
+      {
+        "name": "Вес",
+        "value": "3,5 кг"
+      }
+    ]
+  },
+  {
+    "category_slug": "stroymaterialy",
+    "category_name": "Стройматериалы",
+    "name": "Гипсокартонный лист Knauf, 2500×1200×12,5 мм",
+    "slug": "gipsokarton-knauf-2500x1200",
+    "sku": "MAT-GKL-125",
+    "price": "559",
+    "stock": 45,
+    "unit": "шт.",
+    "brand": "Knauf",
+    "image": "pila.png",
+    "description": "ГКЛ для обшивки стен и потолков внутри помещений. Улучшенная кромка, круговая.",
+    "attributes": [
+      {
+        "name": "Толщина",
+        "value": "12,5 мм"
+      },
+      {
+        "name": "Размер",
+        "value": "2500×1200 мм"
+      },
+      {
+        "name": "Вес",
+        "value": "9,5 кг"
+      }
+    ]
+  },
+  {
+    "category_slug": "otdelochnye-materialy",
+    "category_name": "Отделочные материалы",
+    "name": "Шпаклёвка финишная Vetonit LR+, 20 кг",
+    "slug": "shpaklevka-vetonit-lr-20kg",
+    "sku": "FIN-VET-LR20",
+    "price": "899",
+    "stock": 60,
+    "unit": "уп.",
+    "brand": "Vetonit",
+    "image": "pila.png",
+    "description": "Финишная шпаклёвка на полимерном вяжущем под покраску и оклейку обоями.",
+    "attributes": [
+      {
+        "name": "Расход",
+        "value": "1,2 кг/м²"
+      },
+      {
+        "name": "Вес",
+        "value": "20 кг"
+      },
+      {
+        "name": "Время высыхания",
+        "value": "24 часа"
+      }
+    ]
+  },
+  {
+    "category_slug": "otdelochnye-materialy",
+    "category_name": "Отделочные материалы",
+    "name": "Краска интерьерная Dulux EasyCare, белая, 10 л",
+    "slug": "kraska-dulux-easycare-10l",
+    "sku": "FIN-DLX-10L",
+    "price": "3499",
+    "stock": 32,
+    "unit": "шт.",
+    "brand": "Dulux",
+    "image": "pila.png",
+    "description": "Моющаяся матовая краска для стен и потолков. Устойчива к мытью без потери декоративности.",
+    "attributes": [
+      {
+        "name": "Объём",
+        "value": "10 л"
+      },
+      {
+        "name": "Цвет",
+        "value": "белый"
+      },
+      {
+        "name": "Степень блеска",
+        "value": "матовая"
+      }
+    ]
+  },
+  {
+    "category_slug": "otdelochnye-materialy",
+    "category_name": "Отделочные материалы",
+    "name": "Обои флизелиновые под покраску, 1,06×10 м",
+    "slug": "oboi-flizelinovye-1-06x10",
+    "sku": "FIN-FLZ-10M",
+    "price": "1299",
+    "stock": 40,
+    "unit": "рул.",
+    "brand": "Flizer",
+    "image": "pila.png",
+    "description": "Флизелиновые обои с текстурной поверхностью под последующую окраску в 2 слоя.",
+    "attributes": [
+      {
+        "name": "Ширина рулона",
+        "value": "1,06 м"
+      },
+      {
+        "name": "Длина рулона",
+        "value": "10 м"
+      },
+      {
+        "name": "Основа",
+        "value": "флизелин"
+      }
+    ]
+  },
+  {
+    "category_slug": "okna-i-dveri",
+    "category_name": "Окна и двери",
+    "name": "Дверь межкомнатная экошпон «Белёный дуб», 800×2000 мм",
+    "slug": "dver-mezhkomnatnaya-belyy-dub-800x2000",
+    "sku": "DR-OAK-800",
+    "price": "4990",
+    "stock": 15,
+    "unit": "шт.",
+    "brand": "Дверной контур",
+    "image": "pila.png",
+    "description": "Глухая межкомнатная дверь с покрытием экошпон. Толщина полотна 35 мм, совместима с любой фурнитурой.",
+    "attributes": [
+      {
+        "name": "Размеры",
+        "value": "800×2000 мм"
+      },
+      {
+        "name": "Покрытие",
+        "value": "экошпон"
+      }
+    ]
+  },
+  {
+    "category_slug": "okna-i-dveri",
+    "category_name": "Окна и двери",
+    "name": "Окно ПВХ Rehau Blitz, 1400×1300 мм",
+    "slug": "okno-pvh-rehau-blitz-1400x1300",
+    "sku": "WIN-REH-1413",
+    "price": "12500",
+    "stock": 8,
+    "unit": "шт.",
+    "brand": "Rehau",
+    "image": "pila.png",
+    "description": "Двухкамерный пластиковый стеклопакет. Профиль 70 мм с U-образным армированием.",
+    "attributes": [
+      {
+        "name": "Ширина профиля",
+        "value": "70 мм"
+      },
+      {
+        "name": "Камеры",
+        "value": "5"
+      },
+      {
+        "name": "Камер в стеклопакете",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "category_slug": "instrumenty",
+    "category_name": "Инструменты",
+    "name": "Пила циркулярная сетевая Stavr ПДЭ-235/2100",
+    "slug": "pila-cirkulyarnaya-stavr-pde-235-2100",
+    "sku": "TOOL-STV-235",
+    "price": "6199",
+    "stock": 12,
+    "unit": "шт.",
+    "brand": "Stavr",
+    "image": "pila.png",
+    "description": "Сетевая дисковая пила с плавным пуском и глубиной пропила до 85 мм при 90°.",
+    "attributes": [
+      {
+        "name": "Мощность",
+        "value": "2100 Вт"
+      },
+      {
+        "name": "Диаметр диска",
+        "value": "235 мм"
+      },
+      {
+        "name": "Число оборотов",
+        "value": "4500 об/мин"
+      },
+      {
+        "name": "Вес",
+        "value": "7,8 кг"
+      }
+    ]
+  },
+  {
+    "category_slug": "instrumenty",
+    "category_name": "Инструменты",
+    "name": "Шуруповёрт-перфоратор Bosch UniversalImpact 18V, 1×2,0 А·ч",
+    "slug": "shurupovyort-bosch-universalimpact-18v",
+    "sku": "TOOL-BSH-18V",
+    "price": "12990",
+    "stock": 20,
+    "unit": "шт.",
+    "brand": "Bosch",
+    "image": "pila.png",
+    "description": "Аккумуляторная ударная дрель-шуруповёрт с 20 ступенями момента и встроенной подсветкой.",
+    "attributes": [
+      {
+        "name": "Макс. крутящий момент",
+        "value": "40 Н·м"
+      },
+      {
+        "name": "Напряжение аккумулятора",
+        "value": "18 В"
+      },
+      {
+        "name": "Ёмкость аккумулятора",
+        "value": "2,0 А·ч"
+      },
+      {
+        "name": "Число оборотов",
+        "value": "0-1400 об/мин"
+      }
+    ]
+  },
+  {
+    "category_slug": "instrumenty",
+    "category_name": "Инструменты",
+    "name": "Перфоратор SDS-plus Makita HR2470, 780 Вт",
+    "slug": "perforator-makita-hr2470-780wt",
+    "sku": "TOOL-MKT-2470",
+    "price": "11990",
+    "stock": 18,
+    "unit": "шт.",
+    "brand": "Makita",
+    "image": "pila.png",
+    "description": "Профессиональный перфоратор для монтажа и сверления. Крепление SDS-plus, энергия удара 2,7 Дж.",
+    "attributes": [
+      {
+        "name": "Мощность",
+        "value": "780 Вт"
+      },
+      {
+        "name": "Крепление",
+        "value": "SDS-plus"
+      },
+      {
+        "name": "Энергия удара",
+        "value": "2,7 Дж"
+      }
+    ]
+  },
+  {
+    "category_slug": "santehnika",
+    "category_name": "Сантехника",
+    "name": "Смеситель для мойки Grohe Eurosmart, хром",
+    "slug": "smesitel-moyki-grohe-eurosmart",
+    "sku": "SAN-GRH-ESM",
+    "price": "7990",
+    "stock": 25,
+    "unit": "шт.",
+    "brand": "Grohe",
+    "image": "pila.png",
+    "description": "Однорычажный смеситель из латунного сплава. Керамический картридж 28 мм, совместим с любым водонагревателем.",
+    "attributes": [
+      {
+        "name": "Тип",
+        "value": "однорычажный"
+      },
+      {
+        "name": "Материал",
+        "value": "латунь"
+      },
+      {
+        "name": "Аэратор",
+        "value": "для экономии воды"
+      }
+    ]
+  },
+  {
+    "category_slug": "santehnika",
+    "category_name": "Сантехника",
+    "name": "Унитаз-компакт напольный Sanita Luxe, белый",
+    "slug": "unitaz-sanita-luxe",
+    "sku": "SAN-SNT-LX",
+    "price": "9990",
+    "stock": 10,
+    "unit": "шт.",
+    "brand": "Sanita",
+    "image": "pila.png",
+    "description": "Напольный унитаз с бачком и двухрежимным сливом. Крепёж в комплекте.",
+    "attributes": [
+      {
+        "name": "Способ установки",
+        "value": "напольный"
+      },
+      {
+        "name": "Слив",
+        "value": "двухрежимный"
+      }
+    ]
+  },
+  {
+    "category_slug": "santehnika",
+    "category_name": "Сантехника",
+    "name": "Труба полипропиленовая PN20, 25 мм, 1 м",
+    "slug": "truba-pp-pn20-25mm",
+    "sku": "SAN-REC-25",
+    "price": "89",
+    "stock": 500,
+    "unit": "м.",
+    "brand": "Record",
+    "image": "pila.png",
+    "description": "Труба для холодного и горячего водоснабжения. Монтаж сваркой встык через фитинги.",
+    "attributes": [
+      {
+        "name": "Наружный диаметр",
+        "value": "25 мм"
+      },
+      {
+        "name": "Класс давления",
+        "value": "PN20"
+      },
+      {
+        "name": "Материал",
+        "value": "PP-R"
+      }
+    ]
+  }
+]

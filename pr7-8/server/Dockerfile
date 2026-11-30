@@ -5,7 +5,12 @@ WORKDIR /app
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -mod=vendor -ldflags="-s -w" -o /app/server .
+# Если каталог vendor/ присутствует — собираем офлайн с -mod=vendor, иначе стандартный go build
+RUN if [ -d "vendor" ]; then \
+        CGO_ENABLED=0 GOOS=linux go build -mod=vendor -ldflags="-s -w" -o /app/server . ; \
+    else \
+        CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /app/server . ; \
+    fi
 
 # Стадия 2: Финальный легковесный образ (Runtime stage)
 FROM alpine:3.21 AS runner
@@ -18,7 +23,7 @@ WORKDIR /app
 
 COPY --from=builder /app/server /app/server
 
-# каталог для загруженных файлов и права на него для непривилегированного appuser
+# Каталог для загруженных медиа-файлов и права для непривилегированного пользователя appuser
 RUN mkdir -p /app/media && chown -R appuser:appgroup /app
 
 USER appuser

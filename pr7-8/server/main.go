@@ -38,13 +38,10 @@ func main() {
 	app := fiber.New(fiber.Config{
 		ServerHeader: "MATERIAL_EXPRESS",
 		AppName:      "MATERIAL_EXPRESS_APP",
-		// лимит под загрузку изображений (аватары до 5 МБ)
-		BodyLimit: 8 * 1024 * 1024,
-		// единый JSON-формат ошибок: {"error": "<сообщение>"}
+		BodyLimit:    8 * 1024 * 1024,
 		ErrorHandler: router.ErrorHandler,
 	})
 
-	// Register routes
 	router.Router(app)
 	defer app.Shutdown()
 

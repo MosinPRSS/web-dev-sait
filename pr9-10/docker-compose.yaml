@@ -1,0 +1,73 @@
+services:
+  db:
+    container_name: material_express_wp_db
+    image: 'mariadb:11.4'
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wp_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wp_password_2026}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_password_2026}
+    ports:
+      - '${MYSQL_PORT:-3307}:3306'
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - wp-db-data:/var/lib/mysql
+
+  wordpress:
+    container_name: material_express_wp
+    image: 'wordpress:php8.3-apache'
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wp_user}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wp_password_2026}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_TABLE_PREFIX: wp_
+    ports:
+      - '${WP_PORT:-8080}:80'
+    volumes:
+      - wp-data:/var/www/html
+      - ./wp-content/plugins/material-express-builder-helper:/var/www/html/wp-content/plugins/material-express-builder-helper
+
+  wp-init:
+    container_name: material_express_wp_init
+    image: 'wordpress:cli'
+    user: "0:0"
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wp_user}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wp_password_2026}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WP_PORT: ${WP_PORT:-8080}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:-admin_material_express_2026}
+    volumes:
+      - wp-data:/var/www/html
+      - ./init:/init:ro
+      - ./init/downloads:/downloads:ro
+      - ./wp-content/plugins/material-express-builder-helper:/var/www/html/wp-content/plugins/material-express-builder-helper
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["/init/init-wp.sh"]
+
+volumes:
+  wp-db-data:
+  wp-data:
