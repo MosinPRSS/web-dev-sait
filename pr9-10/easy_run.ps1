@@ -80,6 +80,10 @@ if (Test-Path ".env") {
 
 Write-Host "==> Запуск MariaDB, WordPress и автоинициализации..." -ForegroundColor Cyan
 Invoke-Expression "$DockerCompose up -d"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Не удалось запустить контейнеры Docker Compose."
+    exit 1
+}
 
 Write-Host "==> Ожидание готовности базы данных..." -ForegroundColor Cyan
 $maxTries = 45
@@ -89,11 +93,36 @@ do {
     $tries++
     $health = docker inspect -f '{{.State.Health.Status}}' material_express_wp_db 2>$null
 } while ($health -ne "healthy" -and $tries -lt $maxTries)
+if ($health -ne "healthy") {
+    Write-Error "MariaDB не готова. Проверьте: $DockerCompose logs db"
+    exit 1
+}
 
 Write-Host "==> [OK] База данных готова к подключениям." -ForegroundColor Green
 
 Write-Host "==> Инициализация WordPress, Storefront, WooCommerce и импорт товаров..." -ForegroundColor Cyan
-docker wait material_express_wp_init *>$null
+$InitExitCode = docker wait material_express_wp_init
+if ($LASTEXITCODE -ne 0 -or "$InitExitCode".Trim() -ne "0") {
+    Write-Error "Инициализация CMS не завершена успешно. Проверьте: $DockerCompose logs wp-init"
+    exit 1
+}
+
+$SiteReady = $false
+for ($attempt = 0; $attempt -lt 10; $attempt++) {
+    try {
+        $Response = Invoke-WebRequest -Uri "http://localhost:$WpPort/" -UseBasicParsing -TimeoutSec 5
+        if ($Response.StatusCode -eq 200) {
+            $SiteReady = $true
+            break
+        }
+    } catch {
+        Start-Sleep -Seconds 1
+    }
+}
+if (-not $SiteReady) {
+    Write-Error "Сайт не отвечает успешно на http://localhost:$WpPort/. Проверьте: $DockerCompose logs wordpress"
+    exit 1
+}
 Write-Host "==> [OK] Инициализация CMS успешно завершена!" -ForegroundColor Green
 
 Write-Host ""

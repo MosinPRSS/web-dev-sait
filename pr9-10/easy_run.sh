@@ -118,7 +118,7 @@ WP_ADMIN_PASSWORD="${WP_ADMIN_PASSWORD:-admin_material_express_2026}"
 
 # Проверка активности демона Docker
 if ! docker info >/dev/null 2>&1; then
-    print_err "Docker-демон не запущен или нет прав на сокет. Запустите: sudo systemctl start docker"
+    print_err "Docker недоступен. Проверьте запуск демона и права текущего пользователя командой: docker info"
     exit 1
 fi
 
@@ -138,8 +138,8 @@ until [ "`docker inspect -f {{.State.Health.Status}} material_express_wp_db 2>/d
     sleep 1
     TRIES=$((TRIES + 1))
     if [ $TRIES -ge $MAX_TRIES ]; then
-        print_warn "База данных долго запускается, продолжаем..."
-        break
+        print_err "MariaDB не готова после ${MAX_TRIES} секунд. Проверьте: $DOCKER_COMPOSE logs db"
+        exit 1
     fi
 done
 print_ok "База данных MariaDB готова к подключениям."
@@ -151,8 +151,10 @@ print_info "Выполняется первичная настройка WordPre
 print_info "(Это занимает около 15-30 секунд при первом запуске)"
 
 # Ждём завершения wp-init контейнера
-if docker inspect material_express_wp_init >/dev/null 2>&1; then
-    docker wait material_express_wp_init >/dev/null 2>&1 || true
+INIT_EXIT_CODE=$(docker wait material_express_wp_init)
+if [ "$INIT_EXIT_CODE" != "0" ]; then
+    print_err "Инициализация CMS завершилась с кодом ${INIT_EXIT_CODE}. Проверьте: $DOCKER_COMPOSE logs wp-init"
+    exit 1
 fi
 
 print_ok "Инициализация CMS, темы Storefront, плагинов и каталога товаров завершена!"
@@ -161,11 +163,12 @@ print_ok "Инициализация CMS, темы Storefront, плагинов 
 #  ЭТАП 4: ПРОВЕРКА ОТВЕТА ВЕБ-СЕРВЕРА
 # =====================================================================
 TRIES=0
-until curl -s -I "http://localhost:${WP_PORT}" >/dev/null 2>&1 || docker exec material_express_wp curl -s -I http://localhost >/dev/null 2>&1; do
+until curl --fail --silent --location --max-time 5 "http://localhost:${WP_PORT}/" >/dev/null 2>&1; do
     sleep 1
     TRIES=$((TRIES + 1))
     if [ $TRIES -ge 10 ]; then
-        break
+        print_err "Сайт не отвечает успешно на http://localhost:${WP_PORT}/. Проверьте: $DOCKER_COMPOSE logs wordpress"
+        exit 1
     fi
 done
 print_ok "Веб-сервер WordPress доступен на http://localhost:${WP_PORT}."

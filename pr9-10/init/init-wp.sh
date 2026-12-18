@@ -42,11 +42,12 @@ fi
 # Установка темы Storefront
 echo "[INIT] Checking theme Storefront..."
 if ! wp theme is-installed storefront --path=/var/www/html 2>/dev/null; then
-    if [ -f /downloads/storefront.zip ]; then
+    if [ -f /init/downloads/storefront.zip ]; then
         echo "[INIT] Installing Storefront theme from local zip..."
-        wp theme install /downloads/storefront.zip --activate --path=/var/www/html
+        wp theme install /init/downloads/storefront.zip --activate --path=/var/www/html
     else
-        echo "[INIT] Local storefront.zip not found, skipping..."
+        echo "[INIT] Downloading Storefront from WordPress.org..."
+        wp theme install storefront --version=4.6.2 --activate --path=/var/www/html
     fi
 else
     wp theme activate storefront --path=/var/www/html
@@ -55,9 +56,12 @@ fi
 # Установка плагина WooCommerce
 echo "[INIT] Checking WooCommerce plugin..."
 if ! wp plugin is-installed woocommerce --path=/var/www/html 2>/dev/null; then
-    if [ -f /downloads/woocommerce.zip ]; then
+    if [ -f /init/downloads/woocommerce.zip ]; then
         echo "[INIT] Installing WooCommerce from local zip..."
-        wp plugin install /downloads/woocommerce.zip --activate --path=/var/www/html
+        wp plugin install /init/downloads/woocommerce.zip --activate --path=/var/www/html
+    else
+        echo "[INIT] Downloading WooCommerce from WordPress.org..."
+        wp plugin install woocommerce --version=11.3.0 --activate --path=/var/www/html
     fi
 else
     wp plugin activate woocommerce --path=/var/www/html
@@ -65,16 +69,24 @@ fi
 
 # Активация кастомного плагина Material Express Builder Helper
 echo "[INIT] Activating Material Express Builder Helper plugin..."
-wp plugin activate material-express-builder-helper --path=/var/www/html || true
+wp plugin activate material-express-builder-helper --path=/var/www/html
 
 # Установка русского языка (WordPress core, WooCommerce, Storefront)
 echo "[INIT] Applying Russian localization..."
 mkdir -p /var/www/html/wp-content/languages/plugins /var/www/html/wp-content/languages/themes
 if [ -d /init/languages ]; then
-    cp -rn /init/languages/* /var/www/html/wp-content/languages/ 2>/dev/null || cp -r /init/languages/* /var/www/html/wp-content/languages/
+    cp -R /init/languages/. /var/www/html/wp-content/languages/
 fi
-wp site switch-language ru_RU --path=/var/www/html 2>/dev/null || true
-wp option update WPLANG 'ru_RU' --path=/var/www/html
+if [ ! -f /var/www/html/wp-content/languages/ru_RU.mo ]; then
+    wp language core install ru_RU --path=/var/www/html
+fi
+if [ ! -f /var/www/html/wp-content/languages/plugins/woocommerce-ru_RU.mo ]; then
+    wp language plugin install woocommerce ru_RU --path=/var/www/html
+fi
+if [ ! -f /var/www/html/wp-content/languages/themes/storefront-ru_RU.mo ]; then
+    wp language theme install storefront ru_RU --path=/var/www/html
+fi
+wp site switch-language ru_RU --path=/var/www/html
 
 # Базовые настройки WooCommerce
 echo "[INIT] Configuring WooCommerce options..."

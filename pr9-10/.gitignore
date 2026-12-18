@@ -1,1 +1,33 @@
-.env
+# Local configuration (keep the setup template)
+.env*
+!.env.example
+
+# Downloaded third-party packages and translations; restored by init-wp.sh
+/init/downloads/
+/init/languages/
+
+# WordPress runtime files and third-party plugins live in Docker volumes.
+# Keep only the project's own plugin under version control.
+/wp-content/*
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/material-express-builder-helper/
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/xmlrpc.php
+/index.php
+/license.txt
+/readme.html
+/.htaccess
+
+# Logs, database dumps, backups and local tooling
+*.log
+*.sql
+*.sql.gz
+*.wpress
+*.bak
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

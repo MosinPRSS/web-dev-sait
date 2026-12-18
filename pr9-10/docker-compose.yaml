@@ -63,7 +63,6 @@ services:
     volumes:
       - wp-data:/var/www/html
       - ./init:/init:ro
-      - ./init/downloads:/downloads:ro
       - ./wp-content/plugins/material-express-builder-helper:/var/www/html/wp-content/plugins/material-express-builder-helper
     entrypoint: ["/bin/sh", "-c"]
     command: ["/init/init-wp.sh"]
